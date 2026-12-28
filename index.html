@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧农业 AI 智能体 · 客户产品使用教程</title>
+<style>
+:root{
+  --brand:#2563eb; --brand-dark:#1d4ed8; --brand-soft:#eff6ff;
+  --page:#f8fafc; --card:#fff; --text:#0f172a; --sub:#475569; --muted:#94a3b8;
+  --line:#e2e8f0; --ok:#16a34a; --ok-soft:#f0fdf4; --warn:#d97706; --warn-soft:#fffbeb;
+  --lock:#7c3aed; --lock-soft:#f5f3ff; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;background:var(--page);color:var(--text);font-size:14px;line-height:1.7}
+button,input{font-family:inherit}
+.topbar{height:60px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:14px;position:sticky;top:0;z-index:30}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;white-space:nowrap}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.logo .sub{font-size:12px;color:var(--muted);font-weight:400;border-left:1px solid var(--line);padding-left:10px}
+.ver{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.top-search{margin-left:auto;position:relative;width:250px}
+.top-search input{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 12px 0 34px;font-size:13px;background:var(--page);outline:none}
+.top-search input:focus{border-color:var(--brand);background:#fff}
+.top-search svg{position:absolute;left:11px;top:10px;color:var(--muted)}
+.auth-wrap{position:relative}
+.auth-btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.auth-btn.has{background:var(--ok-soft);border-color:#bbf7d0;color:#15803d}
+.auth-btn .caret{font-size:10px;opacity:.7}
+.pop{display:none;position:absolute;right:0;top:44px;width:320px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 12px 32px rgba(15,23,42,.12);z-index:40}
+.pop.open{display:block}
+.pop h3{font-size:13px;margin-bottom:4px}
+.pop .hint{font-size:11px;color:var(--muted);margin-bottom:12px}
+.prod-opt{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.prod-opt:hover{background:var(--page)}
+.prod-opt input{width:15px;height:15px;accent-color:var(--brand)}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pop-actions{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.mini-btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px;cursor:pointer;font-size:12px;color:var(--sub)}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.layout{display:flex;max-width:1400px;margin:0 auto}
+.sidebar{width:278px;flex-shrink:0;padding:22px 14px 40px;border-right:1px solid var(--line);min-height:calc(100vh - 60px)}
+.side-group{margin-bottom:18px}
+.side-title{font-size:11px;color:var(--muted);padding:0 10px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.prod-tag{font-size:10px;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--sub);background:#fff}
+.nav-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;background:transparent;border-radius:8px;text-align:left;cursor:pointer;color:var(--sub);font-size:13px;line-height:1.4}
+.nav-item:hover{background:#f1f5f9;color:var(--text)}
+.nav-item.active{background:var(--brand-soft);color:var(--brand-dark);font-weight:500}
+.nav-item.locked{color:var(--muted)}
+.nav-item .num{color:var(--muted);font-size:11px;width:18px;flex-shrink:0}
+.nav-item.active .num{color:var(--brand)}
+.nav-item .lock{margin-left:auto;font-size:10px;color:var(--lock);background:var(--lock-soft);border-radius:4px;padding:1px 5px;flex-shrink:0}
+.nav-empty{display:none;padding:10px;color:var(--muted);font-size:12px}
+.main{flex:1;min-width:0;padding:32px 44px 90px}
+.article{display:none;max-width:980px}
+.article.show{display:block}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:10px}
+.crumb b{color:var(--brand);font-weight:500}
+h1{font-size:26px;line-height:1.35;letter-spacing:-.01em;margin-bottom:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:#f1f5f9;color:var(--sub)}
+.pill.pub{background:var(--ok-soft);color:#15803d}
+.pill.prod{background:var(--brand-soft);color:var(--brand-dark)}
+.lead{font-size:15px;color:var(--sub);margin-bottom:24px;padding-left:14px;border-left:3px solid var(--brand)}
+h2{font-size:17px;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:16px;background:var(--brand);border-radius:2px}
+h3{font-size:14px;margin:18px 0 8px}
+p{margin-bottom:12px;color:var(--sub)}
+ul,ol{margin:0 0 16px 20px;color:var(--sub)}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Consolas,monospace;background:#f1f5f9;padding:1px 6px;border-radius:4px;font-size:12px;color:#0f172a}
+.goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
+.goal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.goal .k{font-size:11px;color:var(--muted);margin-bottom:4px}
+.goal .v{font-size:13px;color:var(--text);font-weight:500}
+.shot{margin:16px 0 22px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.shot-bar{padding:9px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:12px;color:var(--sub);background:#fafbfc}
+.shot-bar .tag{font-size:10px;background:var(--brand-soft);color:var(--brand-dark);border-radius:4px;padding:2px 7px}
+.shot-bar .zoom-hint{margin-left:auto;font-size:11px;color:var(--muted)}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f8fafc;color:var(--sub);font-weight:500}
+td{color:var(--sub)}
+.tip{background:var(--brand-soft);border:1px solid #bfdbfe;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:13px;color:#1e40af}
+.warn{background:var(--warn-soft);border:1px solid #fde68a;border-radius:10px;padding:14px 16px;margin:16px 0;font-size:13px;color:#92400e}
+.prod-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.prod-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px}
+.prod-card .top{display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:6px}
+.prod-card p{font-size:12px;margin:0}
+.feedback{margin-top:40px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.feedback b{font-size:14px}
+.feedback .sp{margin-left:auto;font-size:12px;color:var(--muted)}
+.fb-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--sub)}
+.fb-btn:hover{border-color:var(--brand);color:var(--brand)}
+.fb-done{font-size:12px;color:var(--ok);display:none}
+.gate{display:none;background:#fff;border:1px solid #ddd6fe;border-radius:12px;padding:36px;text-align:center;margin:20px 0}
+.gate.show{display:block}
+.gate-icon{width:46px;height:46px;border-radius:12px;background:var(--lock-soft);color:var(--lock);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:20px}
+.gate h2{justify-content:center;margin:0 0 10px}
+.gate h2::before{display:none}
+.gate p{max-width:480px;margin:0 auto 18px}
+.gate button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer;font-size:13px}
+.gated-body{display:none}
+.foot-note{margin-top:36px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;font-size:12px;color:var(--muted)}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(15,23,42,.82);z-index:100;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96%;max-height:94%;border-radius:6px;background:#fff}
+@media(max-width:920px){
+  .layout{display:block}.sidebar{width:100%;min-height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px}
+  .side-group{display:none}.side-group.open-m{display:block}.main{padding:22px 18px 60px}
+  .top-search{width:150px}.ver{display:none}.goal-grid,.prod-list{grid-template-columns:1fr}
+  table{display:block;overflow-x:white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo"><div class="logo-mark">智</div>智慧农业 <span class="sub">客户产品使用教程</span></div>
+  <span class="ver">适配当前版本 · 2026-12</span>
+  <div class="top-search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="searchInput" type="text" placeholder="搜索教程，如 遥感、预警、病虫害">
+  </div>
+  <div class="auth-wrap">
+    <button id="authBtn" class="auth-btn"><span id="authText">未登录 · 仅公开内容</span><span class="caret">▼</span></button>
+    <div class="pop" id="authPop">
+      <h3>演示已购产品授权</h3>
+      <div class="hint">勾选客户已购买的产品，对应教程章节即时解锁。真实环境由账号登录与后台产品授权决定。</div>
+      <label class="prod-opt"><input type="checkbox" data-p="crop"><span class="dot" style="background:#16a34a"></span>作物模型</label>
+      <label class="prod-opt"><input type="checkbox" data-p="pest"><span class="dot" style="background:#dc2626"></span>病虫害模型</label>
+      <label class="prod-opt"><input type="checkbox" data-p="weather"><span class="dot" style="background:#2563eb"></span>气象灾害模型</label>
+      <label class="prod-opt"><input type="checkbox" data-p="rs"><span class="dot" style="background:#0d9488"></span>遥感与地理信息</label>
+      <div class="pop-actions"><button class="mini-btn" id="buyAll">全选（全部产品）</button><button class="mini-btn" id="clearAll">清空（未登录）</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <div class="side-title">开始使用 · 公开</div>
+      <button class="nav-item active" data-article="entitle"><span class="num">01</span>账号、产品授权与购买</button>
+      <button class="nav-item" data-article="start"><span class="num">02</span>3 分钟认识驾驶舱</button>
+    </div>
+    <div class="side-group">
+      <div class="side-title">平台通用 · 任一产品可用</div>
+      <button class="nav-item" data-article="farms"><span class="num">03</span>农场列表与农地管理</button>
+      <button class="nav-item" data-article="plots"><span class="num">04</span>地块监测与农事记录</button>
+      <button class="nav-item" data-article="devices"><span class="num">05</span>设备与农机接入</button>
+      <button class="nav-item" data-article="reports"><span class="num">06</span>成本管理与数据报表</button>
+    </div>
+    <div class="side-group" data-group="crop">
+      <div class="side-title"><span class="dot" style="background:#16a34a"></span>作物模型 <span class="prod-tag">需购买</span></div>
+      <button class="nav-item" data-article="crop-model" data-product="crop"><span class="num">07</span>模型中心：作物模型<span class="lock">未购</span></button>
+      <button class="nav-item" data-article="crop-use" data-product="crop"><span class="num">08</span>长势、水肥需求与灌溉<span class="lock">未购</span></button>
+    </div>
+    <div class="side-group" data-group="pest">
+      <div class="side-title"><span class="dot" style="background:#dc2626"></span>病虫害模型 <span class="prod-tag">需购买</span></div>
+      <button class="nav-item" data-article="pest-model" data-product="pest"><span class="num">09</span>模型中心：病虫害模型<span class="lock">未购</span></button>
+      <button class="nav-item" data-article="pest-use" data-product="pest"><span class="num">10</span>病虫害监测与发病风险<span class="lock">未购</span></button>
+    </div>
+    <div class="side-group" data-group="weather">
+      <div class="side-title"><span class="dot" style="background:#2563eb"></span>气象灾害模型 <span class="prod-tag">需购买</span></div>
+      <button class="nav-item" data-article="weather-model" data-product="weather"><span class="num">11</span>模型中心：气象灾害模型<span class="lock">未购</span></button>
+      <button class="nav-item" data-article="weather-use" data-product="weather"><span class="num">12</span>气象灾害监测与历史灾情<span class="lock">未购</span></button>
+    </div>
+    <div class="side-group" data-group="rs">
+      <div class="side-title"><span class="dot" style="background:#0d9488"></span>遥感与地理信息 <span class="prod-tag">需购买</span></div>
+      <button class="nav-item" data-article="rs-analysis" data-product="rs"><span class="num">13</span>遥感分析：指数图层与排名<span class="lock">未购</span></button>
+      <button class="nav-item" data-article="rs-gis" data-product="rs"><span class="num">14</span>农场地图与地块空间边界<span class="lock">未购</span></button>
+    </div>
+    <div class="side-group">
+      <div class="side-title">遇到问题 · 公开</div>
+      <button class="nav-item" data-article="faq"><span class="num">15</span>常见问题与排障</button>
+    </div>
+    <div class="nav-empty" id="navEmpty">没有匹配的教程，试试「遥感」或「预警」</div>
+  </aside>
+
+  <main class="main">
+
+  <section class="article show" id="article-entitle">
+    <div class="crumb">开始使用 / <b>账号、产品授权与购买</b></div>
+    <h1>账号、产品授权与购买</h1>
+    <div class="meta"><span class="pill pub">公开 · 免登录</span><span class="pill">预计 3 分钟</span></div>
+    <p class="lead">本平台按产品售卖与授权：<b>买了哪个产品，才看得到并使用对应的教程与功能</b>。授权由管理员在后台开通，与登录账号绑定；顶部菜单和数据范围也由账号权限决定。</p>
+    <h2>登录与个人中心</h2>
+    <ul>
+      <li><b>登录</b>：在「欢迎回来」页面输入<b>用户名 / 手机号</b>与<b>密码</b>，点密码框右侧眼睛图标可切换明文；勾选「记住登录状态」方便下次访问（登录态 cookie 有效期 7 天），点「登录」进入平台。点「忘记密码?」可进入重置入口。</li>
+      <li><b>注册</b>：点「立即注册」进入「创建账号」页，依次填写姓名、用户名（2–20 位）、手机号、<b>6 位短信验证码</b>（点「获取验证码」）、设置密码（8 位以上）与确认密码，勾选「我已阅读并同意 服务条款 与 隐私政策」后点「注册」；注册成功后需返回登录页登录，不会自动登录。</li>
+      <li><b>忘记密码</b>：自助短信重置暂未开通，请联系管理员在后台重设，或登录后在头像「个人中心 → 修改密码」处理（新密码至少 6 位）。</li>
+      <li><b>个人中心</b>：点击右上角头像可修改姓名、手机号、邮箱、公司、密码或退出登录。</li>
+    </ul>
+    <div class="shot"><div class="shot-bar"><span class="tag">登录页</span>欢迎回来 · 用户名 / 手机号登录<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/login-01.png" alt="登录页面"></div>
+    <div class="shot"><div class="shot-bar"><span class="tag">注册页</span>创建账号 · 短信验证码与密码设置<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/login-02.png" alt="注册页面"></div>
+    <h2>四个产品与教程范围的对应关系</h2>
+    <div class="prod-list">
+      <div class="prod-card"><div class="top"><span class="dot" style="background:#16a34a"></span>作物模型</div><p>教程 07–08：模型中心作物模型、长势与水肥需求、灌溉安排与水肥机授权</p></div>
+      <div class="prod-card"><div class="top"><span class="dot" style="background:#dc2626"></span>病虫害模型</div><p>教程 09–10：病虫害风险与爆发预警模型、未来 14 日发病风险与监测摘要</p></div>
+      <div class="prod-card"><div class="top"><span class="dot" style="background:#2563eb"></span>气象灾害模型</div><p>教程 11–12：气象灾害风险与预报融合模型、未来预警与历史灾情</p></div>
+      <div class="prod-card"><div class="top"><span class="dot" style="background:#0d9488"></span>遥感与地理信息</div><p>教程 13–14：遥感指数图层与地块排名、农场地图与地块空间边界</p></div>
+      <div class="prod-card"><div class="top"><span class="dot" style="background:#64748b"></span>公开与通用内容</div><p>教程 01–06、15：驾驶舱、账号授权、农场地块、农事、设备农机、报表与排障</p></div>
+    </div>
+    <h2>第三方设备控制的单独授权</h2>
+    <p>进入「生产管理 → 水肥机控制」，若尚未开通会看到「<b>水肥机控制需授权后使用</b>」提示：线下水肥机实时控制与指令下发由<b>田艺科技有限公司</b>授权提供，须申请并经管理员审核通过后使用。卡片会显示当前状态（如「未申请」）、授权方，并提供「向田艺科技有限公司申请使用」按钮。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 05</span>生产管理 · 水肥机控制授权申请<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-01.png" alt="水肥机控制授权申请"></div>
+    <h2>功能授权申请怎么走</h2>
+    <p>模型中心的新增模型或建模能力、水肥机远程控制均需<b>田艺科技有限公司</b>功能授权：在对应页面提交申请（如「新增模型」或「向田艺科技有限公司申请使用」），由管理员在「权限管理 → 申请审核」通过后生效。顶栏搜索、通知铃铛以及个人中心的「双重认证 / 语言 / 默认首页」目前为界面展示，暂未接实际操作。</p>
+    <div class="tip"><b>怎么验证本教程的权限效果：</b>点击右上角「未登录 · 仅公开内容」，勾选任意产品即可解锁对应教程章节；「全选」模拟购买全部产品，「清空」回到未登录状态。真实平台中该授权由管理员在后台配置。</div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户经理确认已购产品清单</span></div>
+  </section>
+
+  <section class="article" id="article-start">
+    <div class="crumb">开始使用 / <b>3 分钟认识驾驶舱</b></div>
+    <h1>3 分钟认识驾驶舱</h1>
+    <div class="meta"><span class="pill pub">公开 · 免登录</span><span class="pill">预计 3 分钟</span><span class="pill">适用：全部客户</span></div>
+    <p class="lead">驾驶舱是每天打开平台的第一屏，把「农场规模、今日预警、农事进度、长势与水肥、气象」浓缩在一页，用来快速决定今天先处理什么。</p>
+    <div class="goal-grid">
+      <div class="goal"><div class="k">学完你能</div><div class="v">读懂 5 项今日概览指标</div></div>
+      <div class="goal"><div class="k">学完你能</div><div class="v">在地图上定位地块</div></div>
+      <div class="goal"><div class="k">学完你能</div><div class="v">找到预警、农事与趋势入口</div></div>
+    </div>
+    <h2>第一步：确认数据已连接</h2>
+    <p>顶部五个主模块依次为 <b>驾驶舱、生产管理、风险管理、农场运营、模型中心</b>，点哪个主菜单就展开对应的子菜单；右侧提供「大屏模式」「全屏」、顶栏搜索框、通知铃铛和头像菜单（进入个人中心，可修改资料、密码与退出登录）。「今日概览」右上角显示 <b>● 中台已连接</b> 时，表示数据已同步就绪，可正常读取下方 5 项指标；刚进入或网络较慢时可能短暂显示「正在连接数据」，此时卡片数字与地图仍在加载，请稍候再读；若显示「中台不可达」说明数据服务未启动，请检查中台后刷新页面。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 01</span>驾驶舱 · 今日概览、5 项概览卡、农场地图与今日预警<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/dash-01.png" alt="驾驶舱今日概览"></div>
+    <h2>第二步：读 5 张概览卡</h2>
+    <p>数据就绪后，从左至右显示：<b>农场总数</b>（示例 4 个）、<b>地块总数</b>（37 块）、<b>活跃预警</b>（0 条）、<b>今日农事</b>（0 项，已完成 0、待办 0）、<b>今日天气</b>（3°，最低 -4°）。其中活跃预警与今日农事是行动指标，不为 0 就代表当天有明确处理动作；天气提示低温等气象风险。初次进入若提示「暂无农场数据，请先新建农场或绘制地块边界」，按第 03、04 篇建立基础档案即可。</p>
+    <h2>第三步：地图与今日预警</h2>
+    <ul>
+      <li><b>农场地图</b>：底图采用天地图影像（瓦片加载失败时自动切换 OSM），标题「共 40 块 · 真实边界 37 · 占位 3」，绿色轮廓为真实边界地块；点「地块名称」显示或隐藏标签，点「全屏」放大后单击地块可弹出种植信息侧栏。底图可能因瓦片加载或影像脱敏显示模糊 / 色块，不影响地块边界与统计读数。</li>
+      <li><b>今日预警</b>：按地块汇总（示例「按地块 · 气象·长势，0 条」），无预警时显示「暂无活跃预警」；有预警时点击卡片可直达该条预警详情，进一步查看风险与处理入口。</li>
+    </ul>
+    <h2>第四步：看长势与水肥需求</h2>
+    <ul>
+      <li><b>作物长势 · NDVI</b>：显示统计时间范围（示例 2026-07-01 ~ 2026-12-28）与覆盖地块数（25 个地块）；可点击下方指数按钮切换 NDVI、SAVI、EVI、NDRE、OSAVI、NDWI、MSI、CIre、PSRI，用曲线变化比较长势水平。</li>
+      <li><b>水肥需求</b>：按地块对比「各地块 7 日累计需水量 / 灌溉量」，图例中橙色为 7 日需氮 N（kg/亩，累计）、青色为 7 日需水（cm，累计），用来识别需水需肥最突出的地块。</li>
+    </ul>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 02</span>驾驶舱 · 作物长势 NDVI 与水肥需求<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/dash-02.png" alt="作物长势与水肥需求"></div>
+    <h2>第五步：看病虫害趋势与气象趋势</h2>
+    <ul>
+      <li><b>病虫害趋势</b>：展示「近 7 日虫情 / 病情指数」，横轴为日期，红色折线为指数走势；鼠标悬停曲线可查看对应日期的具体数值（示例 12-13：0.002）。</li>
+      <li><b>气象趋势</b>：展示「未来 7 日温 / 湿 / 风 / 降水」，图例对应四条线——湿度（%，橙色虚线）、降水（mm，蓝色）、最高温度（°C，红色）、风速（m/s，绿色），用于提前判断降温、降雨或大风风险。</li>
+    </ul>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 03</span>驾驶舱 · 病虫害趋势与气象趋势<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/dash-03.png" alt="病虫害趋势与气象趋势"></div>
+    <h2>第六步：今日农事与最近操作</h2>
+    <ul>
+      <li><b>今日农事</b>：顶部显示「已完成 X / 最近 3」与「进行中 0」；下方列出待执行任务，每条带红色圆圈状态标记与计划日期（示例 10-25、10-15、10-08）。</li>
+      <li><b>最近操作</b>：汇总「农事 · 水肥 · 成本动态」，可点「查看全部」；表格按操作人、动作、地块、时间、状态展示，示例包含「农事：施肥·8月底追肥」「水肥：水肥记录·操作」，状态为「成功」。</li>
+    </ul>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 04</span>驾驶舱 · 今日农事与最近操作<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/dash-04.png" alt="今日农事与最近操作"></div>
+    <h2>两个快捷入口</h2>
+    <ul>
+      <li><b>大屏模式</b>：任意业务页右上角点「大屏模式」进入对应大屏版（首页为驾驶舱大屏），会自动刷新，适合投屏到指挥中心；按 <code>Esc</code> 或点「退出大屏」返回，右下角可拖动的导航球可一键切换驾驶舱、农场列表、农事记录、病虫害、气象灾害、运营报表、成本管理 7 个大屏。</li>
+      <li><b>语音悬浮球</b>：登录后的业务页与大屏页右下角均提供语音助手，说「田艺」唤醒后可直接打开页面、查数据、填表或控制阀门（保存与控阀需二次确认）。用法详见第 15 篇与配套排障。</li>
+    </ul>
+    <div class="tip"><b>每日推荐顺序：</b>先确认「● 中台已连接」→ 看活跃预警与今日农事 → 在农场地图定位目标地块 → 依次看 NDVI 长势、水肥需求、病虫害趋势与气象趋势 → 在「今日农事时间线」核对最近操作后进入对应模块执行。</div>
+    <div class="warn"><b>关于产品范围：</b>平台按产品授权开放。若你只购买了部分产品，驾驶舱中与未购产品对应的数据卡片或下钻入口可能不展示或不可用，具体以当前账号授权为准。各产品包含哪些教程见第 01 篇。</div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  <section class="article" id="article-farms">
+    <div class="crumb">平台通用 / <b>农场列表与农地管理</b></div>
+    <h1>农场列表与农地管理</h1>
+    <div class="meta"><span class="pill pub">任一产品可用</span><span class="pill">预计 4 分钟</span></div>
+    <p class="lead">先建立「农场 → 地块」的基础档案，驾驶舱统计、遥感叠加、风险预警才有对象。农场列表管经营主体，农地管理管空间与种植档案。</p>
+    <h2>生产管理 · 农场列表</h2>
+    <p>顶部搜索框可按农场、负责人、作物检索，右侧提供「筛选」「最近更新」「大屏模式」和「+ 新增农场」。每张农场卡片展示地块边界示意与风险标签（如「低风险」）、作物、面积（亩）、当前长势、更新时间与「进入」入口。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 06</span>生产管理 · 农场列表<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-18.png" alt="农场列表"></div>
+    <h3>新建农场</h3>
+    <p>点「+ 新增农场」进入「新增农场」页，按「基本信息 → 选择地块 → 农场管理员」三部分填写：</p>
+    <ol>
+      <li><b>基本信息</b>：农场名称（必填）、位置（例如：湖南·郴州）、主栽作物（例如：水稻）、面积（亩，可由所选地块自动汇总）、备注（可选）。</li>
+      <li><b>选择地块</b>：勾选已有地块（显示「已选 N 个」），也可点右上角「+ 新建地块」顺手创建。</li>
+      <li><b>农场管理员</b>：可从系统用户中选择，也可临时填写管理员信息；完成后点「创建农场」。</li>
+      <li>创建后点农场卡片「进入」打开右侧抽屉查看概要；点「进入详情」可编辑、删除、查看地块分布地图或新增地块。</li>
+    </ol>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 06 · 续</span>新增农场 · 基本信息、选择地块与管理员<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/farm-new.png" alt="新增农场界面"></div>
+    <h2>农场运营 · 农地管理</h2>
+    <p>副标题「农地固定属性（位置、面积、边界）与种植历史档案」。可按农地、农场、作物搜索并用下拉筛选，右上角「+ 新增农地」；每张卡片展示定位图标、最新作物（如夏玉米）以及「详情」「编辑」按钮。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 07</span>农场运营 · 农地管理<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-05.png" alt="农地管理"></div>
+    <h3>新增农地：边界需要自己框选</h3>
+    <p>点「+ 新增农地」进入新增页，分为左侧「固定属性」与右侧「边界与位置」两部分：</p>
+    <ol>
+      <li><b>填写固定属性</b>：农地名称（必填，例如「东岭 A1」）、所属农场（必填）、面积（亩，必填，<b>可绘制边界后自动计算</b>）、土壤类型、土壤肥力；按需勾选「是否已有自动灌溉水沟」（勾选后 PCSE 模型可自动取排水）；必要时填写经度、纬度。右上角可「取消」或「保存」。</li>
+      <li><b>自己框选边界</b>：在右侧「边界与位置」地图上按页面提示操作——<b>加点 → 双击结束 → 点「完成」提交</b>。边界不会自动生成，必须手动在地图上框选；绘制完成后面积可按边界自动计算。与「生产管理 → 地块监测 → 新增地块」的画边界方法一致（详见第 04 篇）。</li>
+      <li>点「保存」提交；保存后可在农地管理列表点「详情」查看，或点「编辑」修改固定属性。</li>
+    </ol>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 07 · 续</span>新增农地 · 固定属性与边界框选<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/farmland-new.png" alt="新增农地界面"></div>
+    <div class="tip"><b>操作顺序与修改入口：</b>先有农场、再有地块，这是水肥、遥感、预警数据关联的基础。地块详情页没有「编辑地块」按钮；如需修改地块的固定属性，请到「农场运营 → 农地管理」点「编辑」，再到「地块监测」确认地块已纳入统计。</div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  <section class="article" id="article-plots">
+    <div class="crumb">平台通用 / <b>地块监测与农事记录</b></div>
+    <h1>地块监测与农事记录</h1>
+    <div class="meta"><span class="pill pub">任一产品可用</span><span class="pill">预计 4 分钟</span></div>
+    <p class="lead">地块监测看「每块地此刻的状态」，农事记录管「计划要做什么、做完了没有」，两者构成日常作业闭环。</p>
+    <h2>地块监测与画边界</h2>
+    <p>副标题标明监测范围（示例「共监测 37 个地块 · 实时掌握每块土地状态」）。顶部四张统计卡依次为正常地块、关注地块、预警地块与总面积（亩）；可按地块、农场、作物搜索并筛选，右上角支持「+ 新增地块」与网格 / 列表视图切换。每张地块卡展示作物、面积、土壤墒情及温度、湿度、风速、天气等实时读数，并带「正常」等状态标签。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 08</span>生产管理 · 地块监测<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-19.png" alt="地块监测"></div>
+    <h3>新增地块与绘制真实边界</h3>
+    <p>点右上角「+ 新增地块」进入「新增地块」页，左侧按三组填写（带 * 为必填），右侧在地图上框选地块边界：</p>
+    <ol>
+      <li><b>基本信息</b>：地块名称*、地块面积（亩）*、作物大类*。</li>
+      <li><b>种植信息</b>：种植时间*（yyyy/mm/dd）、有效下种量（kg/亩，指除去未出苗后有效播种的种子量）、种植深度（厘米）、行距（厘米）、株距（厘米）。</li>
+      <li><b>土壤与位置信息</b>：土壤类型、土壤肥力*、经度与纬度（可手动输入，也可直接在地图上选择）。</li>
+      <li><b>框选地块边界</b>：在右侧「地块边界」地图上按提示操作——<b>加点 → 双击结束 → 顶点可改 → 点「完成」提交</b>。边界必须手动绘制，至少 3 个点；只双击不会生效，需再点「完成」才写入表单。</li>
+      <li>保存后回到列表可按作物筛选，点卡片进入地块详情，查看概况、病虫害监测、水肥需求（7 / 15 日）、遥感长势（NDVI 等 9 指数）与近期农事；点状态角标可进入该地块的预警页。</li>
+    </ol>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 08 · 续</span>新增地块 · 基本/种植/土壤信息与其边界框选<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/parcel-new.png" alt="新增地块界面"></div>
+    <h2>农事记录</h2>
+    <p>管理农场农事活动，记录播种、施肥、灌溉、打药、除草、收获等作业。顶部统计「待执行 / 正在执行 / 执行完毕」（示例 0 / 0 / 20）；支持按标题、类型、日期、地块、农场搜索，以及状态筛选、视图切换与「+ 新增农事」。列表中每条记录显示作业名称、所属农场与地块、进度、计划日期与状态下拉，可直接在行内切换状态。</p>
+    <h3>新增一条农事</h3>
+    <p>点「+ 新增农事」进入「新增农事」页，分为左侧「基本信息」与右侧「地块位置」，右上角可「取消」或「创建农事」。</p>
+    <ol>
+      <li><b>基本信息</b>：标题*（例如「东岭一场→东岭 A1 地块灌溉」，可由明细联动生成，也可手动调整）、状态*（默认「待执行」）、农场*、地块*（需先选择农场）、计划 / 作业日期*、负责人、备注（可选）、<b>农事类型*</b>（可多选：播种 / 施肥 / 灌溉 / 除草 / 打药 / 修剪 / 排水 / 收获 / 其他）。</li>
+      <li>选择类型后，在下方「类型明细」补充物料、肥料、农药等明细（如灌溉水量、肥料行、农药行、农机信息）。</li>
+      <li><b>地块位置</b>：在右侧地图核对作业地块范围；需要添加作业时可按地图提示单击加点、双击完成。</li>
+      <li>点「创建农事」后，系统按「日期 × 类型 × 地块」展开为多条任务；在列表页用行内下拉切换「待执行 / 正在执行 / 执行完毕」，或进详情修改、删除。</li>
+    </ol>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 09</span>生产管理 · 农事记录<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-20.png" alt="农事记录"></div>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 09 · 续</span>新增农事 · 基本信息与地块位置<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/farming-new.png" alt="新增农事界面"></div>
+    <div class="tip"><b>两个联动效果：</b>① 创建灌溉或施肥类农事后，系统会把它推送到水肥机控制台的本机收件箱，并跳转到管控配置页等待核对下发；② 回到驾驶舱可核对「今日农事时间线」与「最近操作」是否同步更新，地块状态变化也会体现在「地块监测」与地图中。</div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  <section class="article" id="article-devices">
+    <div class="crumb">平台通用 / <b>设备与农机接入</b></div>
+    <h1>设备与农机接入</h1>
+    <div class="meta"><span class="pill pub">任一产品可用</span><span class="pill">面向管理员 / 运维</span></div>
+    <p class="lead">设备负责采集气象、墒情与阀门数据，农机负责作业调度与北斗轨迹；两者是平台底层的硬件数据来源。</p>
+    <h2>设备管理</h2>
+    <p>负责硬件绑定、设备状态监控与数据接口管理，可绑定阀门、虫情测报设备、水肥一体机、气象站、土壤墒情、苗情图像等 7 类设备并查看遥测。顶部统计设备总数、在线、离线、维护中；支持按设备名称搜索、按类型与状态筛选，右上角「+ 绑定设备」。页面提示设备 HTTP 数据由集中轮询从气象站、地情等设备拉取；添加或编辑设备后会自动拉取一次，持续更新需运行后台轮询任务 <code>python manage.py run_farm_ops_poll</code>（可通过环境变量 <code>FARM_OPS_POLL_SECONDS=300</code> 控制轮询间隔，具体以部署环境说明为准）。绑定水肥一体机 / 灌溉控制类设备时，还需配置 MQTT Broker / Topic / 用户名密码并<b>绑定农场</b>，未绑定农场时控制台会禁用下发。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 10</span>农场运营 · 设备管理<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-06.png" alt="设备管理"></div>
+    <h3>新增设备</h3>
+    <p>点「+ 绑定设备」进入「新增设备」页（副标题「填写基本信息、通讯参数、位置；农场与地块可选」）：</p>
+    <ol>
+      <li><b>基本信息</b>：设备名称*、设备类型*（点选卡片：阀门 / 虫情测报设备 / 水肥一体机 / 气象站 / 土壤墒情 / 苗情图像等 7 类）、设备编号 / SN*、厂商、固件版本、安装位置说明、备注。</li>
+      <li>按页面继续填写通讯参数与位置，农场与地块为可选项；水肥一体机 / 灌溉控制类设备需配置 MQTT 参数并绑定农场后才能下发控制指令。</li>
+      <li>保存后回到设备管理列表，确认设备总数与「在线」状态，再查看遥测数据。</li>
+    </ol>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 10 · 续</span>新增设备 · 基本信息与设备类型选择<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/device-new.png" alt="新增设备界面"></div>
+    <h2>农机管理</h2>
+    <p>提供农机台账、作业监控与北斗轨迹追踪。顶部统计农机总数、作业中、闲置中、维护中；可按名称搜索、按状态筛选、点「查看地图」定位，右上角「+ 添加农机」，轨迹页支持「模拟北斗上报」。示例卡片「拖拉机1」展示型号（JD-1204 轮式拖拉机）、所属农场、作业类型（深耕、旋耕、施肥、运输、秸秆处理）、状态、北斗、作业效率与在线率。启用北斗的农机由集中轮询推送轨迹，持续更新同样依赖 <code>run_farm_ops_poll</code>（含 machinery/beidou 任务）。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 11</span>农场运营 · 农机管理<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-14.png" alt="农机管理"></div>
+    <h3>添加农机</h3>
+    <p>点「+ 添加农机」进入添加页，按「基本信息 → 作业能力 → 智能配置」填写，右上角可「取消」或「保存」：</p>
+    <ol>
+      <li><b>基本信息</b>：名称*（例如「东方红拖拉机#006」）、设备品类*、厂家*、型号*、所属农场（可选）。</li>
+      <li><b>作业能力</b>：作业类型*（耕耘、犁地、种植、打药、运载、秸秆处理，可多选）、作业能力（亩/天）*、挂载类型*。</li>
+      <li><b>智能配置</b>：设置「是否自动配北斗农机*」与「是否自动预警*」，保存后即可在农机列表与轨迹地图中查看。</li>
+    </ol>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 11 · 续</span>添加农机 · 基本信息与作业能力<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/machinery-new.png" alt="添加农机界面"></div>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 11 · 续</span>添加农机 · 智能配置<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/machinery-smart.png" alt="添加农机智能配置"></div>
+    <div class="warn"><b>设备无数据时的排查：</b>先确认设备总数不为 0 且状态为「在线」，再确认后台轮询任务是否运行；土壤墒情需在设备上报 <code>POST /api/equipment/cdc/telemetry</code>（含 soilLayers）后展示。</div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系实施工程师核对接口与轮询服务</span></div>
+  </section>
+
+  <section class="article" id="article-reports">
+    <div class="crumb">平台通用 / <b>成本管理与数据报表</b></div>
+    <h1>成本管理与数据报表</h1>
+    <div class="meta"><span class="pill pub">任一产品可用</span><span class="pill">预计 4 分钟</span></div>
+    <p class="lead">把投入、产量与面积汇总成台账，用于核算成本结构、评估经营效益。以下页面中的「导出报表」等入口当前为界面占位，尚未接入实际导出功能。</p>
+    <h2>成本管理</h2>
+    <p>副标题「收入成本核算 · 成本分析 · 成本控制」。顶部四张卡为本月成本（示例 0 元，共 0 条记录）、种子成本、肥料成本、农药成本（含占比）；右侧提供「大屏模式」「导出报表」「+ 新增记录」。点「新增记录」后按<b>资产 / 人工 / 运维</b>三个页签登记成本台账。下方为成本月度趋势、成本构成分析及「成本明细记录」（日期、类型、项目、农场、金额），无记录时显示「暂无记录，请新增成本台账」。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 12</span>农场运营 · 成本管理<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-03.png" alt="成本管理"></div>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 13</span>成本管理 · 成本明细记录<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-04.png" alt="成本明细记录"></div>
+    <h2>数据分析</h2>
+    <p>副标题「产量统计 · 成本分析 · 效益评估 · BI 智能报表」。右上角可按周期（如「近一月」）筛选，另有「大屏模式」「导出报表」。四张统计卡为种植面积（示例 3287.4 亩）、农场数量（4）、累计成本（—）、农事任务（27）；下方为成本构成分析（暂无成本数据）、作物面积分布（其他 / 夏玉米 / 小麦）与「设备与农机」概况（合计台数、设备可用数、农机数）。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 14</span>农场运营 · 数据分析<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-13.png" alt="数据分析"></div>
+    <h2>数据报表与录入实测产量</h2>
+    <p>数据报表页提供种植面积、产量合计（示例 1316.8 吨，含实测 19 吨）、农场数量、累计成本、农事任务五项汇总，以及成本构成分析、作物面积与产量图表；右上角可按周期（如 month）筛选。继续向下是<b>录入实测产量</b>：选择作物（如小麦），填写产量 kg（必填）、面积亩（可选）、收获日期（YYYY-MM-DD），点「保存实测」后计入产量合计；底部「资产与任务概览」显示农场、设备、农机与农事数量。</p>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 15</span>农场运营 · 数据报表<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-25.png" alt="数据报表"></div>
+    <div class="shot"><div class="shot-bar"><span class="tag">界面 15 · 续</span>数据报表 · 录入实测产量与资产任务概览<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-26.png" alt="录入实测产量与资产任务概览"></div>
+    <div class="tip"><b>数据口径与当前限制：</b>「产量合计」中的实测产量来自「录入实测产量」；未录入成本台账时，累计成本与成本构成分析显示为空或「—」，属正常现象。顶栏搜索、导出报表、双重认证等入口目前为界面占位，尚未接入实际功能。</div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  <section class="article" id="article-crop-model" data-product="crop">
+    <div class="crumb">作物模型 / <b>模型中心：作物模型</b></div>
+    <h1>模型中心：作物模型</h1>
+    <div class="meta"><span class="pill prod">作物模型 · 需购买</span><span class="pill">预计 3 分钟</span></div>
+    <p class="lead">作物模型按作物品种管理模拟能力，展示运行状态、模拟精度，并提供「历史」与「配置」入口。</p>
+    <div class="gate"><div class="gate-icon">锁</div><h2>作物模型 · 未授权</h2><p>该教程仅对已购买「作物模型」的客户开放。当前未检测到该产品的授权，请向田艺科技有限公司购买并开通后查看。</p><button class="go-auth">去购买授权 / 演示开通</button></div>
+    <div class="gated-body">
+      <h2>进入方式</h2>
+      <p>顶部导航「模型中心」→ 顶部三个标签为「作物模型」「病虫害模型」「气象灾害模型」，当前选择「作物模型」。未开通时右上角显示「未授权 · 需向田艺科技有限公司购买」及「去购买授权」；已开通后每张模型卡片展示品种名称、运行状态（如「运行中」「未标定」）、模拟精度（示例 95%）、进度条、最后更新时间以及「历史」「配置」两个按钮。</p>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 16</span>模型中心 · 作物模型<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-15.png" alt="模型中心作物模型"></div>
+      <h2>卡片上每一项怎么看</h2>
+      <table><tr><th>字段</th><th>示例</th><th>含义与用法</th></tr>
+      <tr><td>品种 / 作物</td><td>（品种名）·夏玉米</td><td>模型对应的作物品种，确认与地块实际种植品种一致</td></tr>
+      <tr><td>运行状态</td><td>运行中 / 未标定</td><td>「运行中」表示已可参与模拟；「未标定」需先完成参数标定再使用结果</td></tr>
+      <tr><td>模拟精度</td><td>95%</td><td>模型当前精度指标，以进度条直观显示，用于判断结果可信度</td></tr>
+      <tr><td>最后更新</td><td>— / 日期</td><td>最近一次模型运行或标定的时间</td></tr>
+      <tr><td>历史 / 配置</td><td>按钮</td><td>「历史」查看运行记录，「配置」调整模型参数</td></tr></table>
+      <div class="tip"><b>上手建议与授权：</b>先核对地块种植品种是否在模型列表中；若某品种显示「未标定」，先通过「配置」完成标定，再使用其长势与水肥模拟结果。需要新增模型或建模时，须先获得「田艺科技有限公司」功能授权：点「新增模型」提交申请，由管理员在「权限管理 → 申请审核」通过后生效。</div>
+    </div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户经理确认模型开通范围</span></div>
+  </section>
+
+  <section class="article" id="article-crop-use" data-product="crop">
+    <div class="crumb">作物模型 / <b>长势、水肥需求与灌溉</b></div>
+    <h1>长势、水肥需求与灌溉</h1>
+    <div class="meta"><span class="pill prod">作物模型 · 需购买</span><span class="pill">预计 5 分钟</span></div>
+    <p class="lead">把作物模型的长势判断与水肥需求落到地块作业上：先看需求，再「安排作业」，需要线下自动控制时另行申请水肥机授权。</p>
+    <div class="gate"><div class="gate-icon">锁</div><h2>作物模型 · 未授权</h2><p>该教程仅对已购买「作物模型」的客户开放。当前未检测到该产品的授权，请向田艺科技有限公司购买并开通后查看。</p><button class="go-auth">去购买授权 / 演示开通</button></div>
+    <div class="gated-body">
+      <h2>从驾驶舱看长势与水肥汇总</h2>
+      <ul>
+        <li><b>作物长势 · NDVI</b>：按影像日期展示「种下 → 今天」（示例 2026-07-01 ~ 2026-12-28，25 个受影响地块）的植被指数曲线，可点下方按钮切换 NDVI、SAVI、EVI、NDRE、OSAVI、NDWI、MSI、CIre、PSRI 共 9 种指数。数据口径：植被指数按地块影像计算，依赖当天影像、不受云雨影响，绝对值随作物与土壤不同而变化，NDVI 为相对指标，供同期比较。</li>
+        <li><b>水肥需求</b>：展示「各地块 7 日累计需水量 / 灌溉量」，按地块绘制柱状图；图例中橙色为 7 日需氮 N（kg/亩，累计），青色为 7 日需水（cm，累计）。</li>
+      </ul>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 17</span>驾驶舱 · 作物长势 NDVI 与水肥需求<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-09.png" alt="驾驶舱长势与水肥需求"></div>
+      <h2>生产管理 · 水肥管理</h2>
+      <p>副标题「灌溉计划 · 施肥方案 · 按农场/地块记录」。顶部四张卡为本月灌溉总量（示例 2,450 m³）、施肥总量（18.5 t）、平均土壤墒情（68%）、当前需水灌溉地块（6）；右上角可「+ 新增记录」「大屏模式」「全屏」。</p>
+      <p>左侧「地块地图 · 水肥需求」标注「共 40 块地 · 6 个水肥需求点」，按需求强度（低 / 中低 / 中 / 中高 / 高）给地块上色；右侧「水肥需求」列出 6 个地块，逐条显示「需安排」标签与「安排作业」按钮，以及未采 7 日水量、15 日水量与 7 日氮 N / 磷 P / 钾 K 用量。点击地块或需求卡弹出详情，可查看 <b>7 / 10 / 15 日需水量与 N / P / K 施肥量</b>。</p>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 18</span>生产管理 · 水肥管理<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-11.png" alt="水肥管理"></div>
+      <h3>把需求转成农事</h3>
+      <ol>
+        <li>在需求详情里点「<b>施肥换算</b>」，填写灌溉方式与化肥 / 有机肥行，点「生成水肥建议」。</li>
+        <li>可逐条「应用到农事」或「一键应用到农事」，系统会跳转到新增农事页并预填参数，保存后即可执行。</li>
+        <li>页面顶部「新增记录」实际进入的是新增农事页（预填首个需求地块）；若有水肥机设备，还可点「线下水肥机控制 → 打开水肥机控制页」。</li>
+      </ol>
+      <h2>向下查看墒情、施肥汇总与作业记录</h2>
+      <ul>
+        <li><b>土壤墒情监测</b>：暂无传感器遥测数据时提示「暂无土壤传感器遥测数据」，向设备上报 <code>POST /api/equipment/cdc/telemetry</code>（含 soilLayers）后展示。</li>
+        <li><b>施肥用量汇总（台账）</b>：按氮 N、磷 P、钾 K 汇总用量（示例 1040 kg / 30.1 kg / 11.4 kg）。</li>
+        <li><b>水肥作业记录</b>：共 21 条，每条展示农场与地块、用量（如 15 m³）、作业日期（如 2026-08-26）与关联施肥条数。</li>
+      </ul>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 19</span>水肥管理 · 墒情监测、施肥汇总与作业记录<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-12.png" alt="土壤墒情与施肥汇总"></div>
+      <div class="warn"><b>数据口径：</b>水肥需求按 <code>scope=agro_site</code> 查询当前登录用户名下农场对应地块，依赖中台当日 <code>output</code> 数据；无数据时显示「暂无水肥需求数据」并自动降级为按日期的水肥记录趋势，不会报错。「施肥换算」按钮灰掉通常是地块缺少 <code>agroId</code>，无法生成建议，需先确保地块已在中台 agro 链路中。</div>
+      <h2>水肥机远程控制（需授权与设备）</h2>
+      <ol>
+        <li><b>申请授权</b>：在「生产管理 → 水肥机控制」点「向田艺科技有限公司申请使用」填写说明并提交，由管理员在「权限管理 → 申请审核」通过。</li>
+        <li><b>绑定设备</b>：到「农场运营 → 设备管理 → 绑定设备」选择「水肥一体机 / 灌溉控制」类设备，配置 MQTT Broker / Topic / 用户名密码并绑定农场；未绑定农场时控制台禁用下发。</li>
+        <li><b>进入控制台</b>：顶部可切换多台水肥机，左侧含管控配置（保存配置、新建配方、阀门顺序与 A/B 出水口地块绑定）、灌溉计划、手动控制（点水泵 / 施肥泵 / 阀门开关，手自动切换、启停、刷新阀态）、自动灌溉（启用模型接管、立即日检）、实时监测 / 报警与记录 / 运行日志、设备配置（通信测试、启停与紧急停止、导出网关配置）等功能页。</li>
+        <li><b>语音控制</b>：可说「打开 2 号阀门」「停止灌溉」下发指令，但保存与设备控制都需要二次确认（语音复述后说「确认」，说「取消」或约 120 秒不回答会撤销）；配方执行与灌溉计划参数较多，<b>不支持语音下发</b>，须在页面手工核对后执行；模型自动灌溉运行中会拒绝人工开阀 / 启动 / 调开度。</li>
+      </ol>
+    </div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  <section class="article" id="article-pest-model" data-product="pest">
+    <div class="crumb">病虫害模型 / <b>模型中心：病虫害模型</b></div>
+    <h1>模型中心：病虫害模型</h1>
+    <div class="meta"><span class="pill prod">病虫害模型 · 需购买</span><span class="pill">预计 3 分钟</span></div>
+    <p class="lead">病虫害模型提供风险识别与爆发预警两项能力，结果可直接用于风险管理中的监测与防治建议。</p>
+    <div class="gate"><div class="gate-icon">锁</div><h2>病虫害模型 · 未授权</h2><p>该教程仅对已购买「病虫害模型」的客户开放。当前未检测到该产品的授权，请向田艺科技有限公司购买并开通后查看。</p><button class="go-auth">去购买授权 / 演示开通</button></div>
+    <div class="gated-body">
+      <h2>两项模型与入口</h2>
+      <p>顶部导航「模型中心」→ 选择「病虫害模型」标签（与作物模型、气象灾害模型并列）；未开通时右上角显示「未授权 · 需向田艺科技有限公司购买」与「去购买授权」。包含两张模型卡片：</p>
+      <table><tr><th>模型</th><th>状态</th><th>指标</th><th>可用操作</th></tr>
+      <tr><td>病虫害风险模型</td><td>运行中 · 样本数 0</td><td>识别精度 87%</td><td>历史 / 分析</td></tr>
+      <tr><td>病虫害爆发预警模型</td><td>运行中 · 样本数 0</td><td>识别精度 84%</td><td>历史 / 分析</td></tr></table>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 20</span>模型中心 · 病虫害模型<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-16.png" alt="模型中心病虫害模型"></div>
+      <div class="tip"><b>指标说明：</b>「样本数」为已积累的标定 / 训练样本量，样本为 0 时建议先补充样本或按实施指引完成初始化，再结合「分析」结果做决策。</div>
+      <p>模型输出的病虫害风险按病害与虫害归集，用于支撑下游的防治方案与预警发布：防治方案包含化学、生物、农业防治与注意事项（雨天不施药、农药安全间隔期、安全防护），并可按需生成专家建议；对中高 / 高风险条目可按当前筛选或全部灾害发布 <b>1–7 天</b> 正式预警，发布后可在首页预警横幅与预警信息中查看。</p>
+    </div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户经理确认模型开通范围</span></div>
+  </section>
+
+  <section class="article" id="article-pest-use" data-product="pest">
+    <div class="crumb">病虫害模型 / <b>病虫害监测与发病风险</b></div>
+    <h1>病虫害监测与发病风险</h1>
+    <div class="meta"><span class="pill prod">病虫害模型 · 需购买</span><span class="pill">预计 4 分钟</span></div>
+    <p class="lead">在风险管理中查看地块均值风险、未来 14 日病害与虫害发病风险趋势，结合风险地图安排巡查。</p>
+    <div class="gate"><div class="gate-icon">锁</div><h2>病虫害模型 · 未授权</h2><p>该教程仅对已购买「病虫害模型」的客户开放。当前未检测到该产品的授权，请向田艺科技有限公司购买并开通后查看。</p><button class="go-auth">去购买授权 / 演示开通</button></div>
+    <div class="gated-body">
+      <h2>风险管理 · 病虫害</h2>
+      <p>顶部子标签为「病虫害」（当前）与「气象灾害」，副标题「地块均值风险 · 未来 14 日趋势 · 风险地图」。右上角提供「选择农场」「大屏模式」「风险地图」按钮（可按病种切换图层）；下方为「搜索病虫害...」输入框与「全部等级」筛选。四张统计卡依次为高风险病种、监测病虫害种类、病害、虫害（示例均为 0）。</p>
+      <p>「未来 14 日发病风险」以双曲线展示<b>病害均值</b>（红线）与<b>虫害均值</b>（橙线）逐日变化，纵轴为 0%–100% 风险概率，横轴为日期（示例 12-28 ~ 01-10）；右侧「监测摘要」在无匹配数据时显示「暂无数据」。继续向下是「预警列表（地块均值·降序）」，按地块风险从高到低排列，无匹配时显示「暂无匹配病虫害」。</p>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 21</span>风险管理 · 病虫害监测与未来 14 日发病风险<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-23.png" alt="病虫害监测"></div>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 21 · 续</span>病虫害监测 · 预警列表（地块均值·降序）<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/pest-list.png" alt="病虫害预警列表"></div>
+      <h2>预警等级怎么判断</h2>
+      <p>风险等级采用统一的四档百分制口径，地图图例、风险详情与阈值说明一致；<b>高 / 中高 / 中</b>计入「预警涉及对象」并可选中发布正式预警，<b>低</b>不计入。</p>
+      <table><tr><th>颜色 / 等级</th><th>概率区间</th><th>建议动作</th></tr>
+      <tr><td>红色 · 高风险 / 红色预警</td><td>≥ 85%</td><td>立即核查受影响地块与作物，启动应急防控并发布预警</td></tr>
+      <tr><td>橙色 · 中高风险 / 橙色预警</td><td>60% ≤ 风险 &lt; 85%</td><td>重点关注天气与田间湿度，提前准备药剂或排涝灌溉措施</td></tr>
+      <tr><td>黄色 · 中风险 / 黄色预警</td><td>30% ≤ 风险 &lt; 60%</td><td>纳入日常巡田与监测，结合生育期安排预防性田管</td></tr>
+      <tr><td>蓝色 · 低风险 / 蓝色预警</td><td>&lt; 30%</td><td>维持常态监测；不计入预警发布</td></tr></table>
+      <div class="warn"><b>等级口径差异：</b>首页风险列表徽章可能采用简化分档（高 ≥70%、中高 ≥50%、中 ≥30%），与地图 / 详情的四档（85 / 60 / 30）不同。判断等级请以地图图例与风险详情中的等级字段为准。</div>
+      <h2>查防治建议、处理与发布预警</h2>
+      <ul>
+        <li><b>防治方案</b>：未选中风险项时提示「请从左侧列表选择病虫害查看防治方案」；选中后可查看化学、生物、农业防治与注意事项（雨天不施药、农药安全间隔期、安全防护），并可按需生成专家建议或点「重新生成」。</li>
+        <li><b>闭环处置</b>：在预警详情页可「立即防治 / 立即处理」，带上地块、类型等参数直接跳转新增农事，不用重新填写关联字段；处理完成后可「标记已处理」。</li>
+        <li><b>发布预警</b>：对中高 / 高风险条目支持单条发布或全选后「一键发布已选」，预警时长可选 1–7 天；已发布预警为发布时的数据快照，可在首页预警横幅与「预警信息」中查看，点「查看详情」可按条件回查最新明细。</li>
+      </ul>
+      <div class="tip"><b>使用方式：</b>先用「选择农场」限定范围 → 看未来 14 日曲线确定风险抬升时间点 → 按四档等级筛选中高风险 → 进「风险地图」定位到具体地块 → 查防治建议并「立即防治」生成农事；驾驶舱中的「病虫害监测」卡片是近 7 日虫情 / 病情指数的汇总视图。</div>
+    </div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  <section class="article" id="article-weather-model" data-product="weather">
+    <div class="crumb">气象灾害模型 / <b>模型中心：气象灾害模型</b></div>
+    <h1>模型中心：气象灾害模型</h1>
+    <div class="meta"><span class="pill prod">气象灾害模型 · 需购买</span><span class="pill">预计 3 分钟</span></div>
+    <p class="lead">气象灾害模型包含风险评估与预报融合两项能力，为霜冻、低温、大风等气象风险提供预测依据。</p>
+    <div class="gate"><div class="gate-icon">锁</div><h2>气象灾害模型 · 未授权</h2><p>该教程仅对已购买「气象灾害模型」的客户开放。当前未检测到该产品的授权，请向田艺科技有限公司购买并开通后查看。</p><button class="go-auth">去购买授权 / 演示开通</button></div>
+    <div class="gated-body">
+      <h2>两项模型与入口</h2>
+      <p>顶部导航「模型中心」→ 选择「气象灾害模型」标签（与作物模型、病虫害模型并列）；未开通时右上角显示「未授权 · 需向田艺科技有限公司购买」与「去购买授权」。包含两项模型：</p>
+      <table><tr><th>模型</th><th>类别</th><th>状态</th><th>预测精度</th><th>操作</th></tr>
+      <tr><td>气象灾害风险模型</td><td>气象灾害预测</td><td>运行中</td><td>88%</td><td>参数配置 / 历史数据</td></tr>
+      <tr><td>天气预报融合模型</td><td>气象灾害预测</td><td>运行中</td><td>90%</td><td>参数配置 / 历史数据</td></tr></table>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 22</span>模型中心 · 气象灾害模型<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-17.png" alt="模型中心气象灾害模型"></div>
+      <div class="tip"><b>配置建议：</b>区域气象条件差异较大时，通过「参数配置」校准本地阈值；「历史数据」用于回看既往预测结果，辅助判断模型在当地的适用性。</div>
+      <h2>模型输出口径</h2>
+      <p>气象灾害模型覆盖干旱、洪涝、寡照、高温、低温、风灾 / 倒伏等灾种，展示的是基于作物、土壤与气象模型<b>逐日逐地块计算得到的风险概率 / 指标</b>，不是气象台站的标准化灾害统计报表；同一灾种在不同生育期、不同作物配置下，模型输入与风险区间可能变化。四档概率对应关系为红 ≥85%、橙 60%–85%、黄 30%–60%、蓝 &lt;30%，完整阈值与算法口径请查阅系统页脚「使用导航 → 阈值与算法说明」。</p>
+    </div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户经理确认模型开通范围</span></div>
+  </section>
+
+  <section class="article" id="article-weather-use" data-product="weather">
+    <div class="crumb">气象灾害模型 / <b>气象灾害监测与历史灾情</b></div>
+    <h1>气象灾害监测与历史灾情</h1>
+    <div class="meta"><span class="pill prod">气象灾害模型 · 需购买</span><span class="pill">预计 4 分钟</span></div>
+    <p class="lead">查看当前气象读数、未来 7 日气温与降水趋势，并在发生灾情后查阅历史灾害记录。</p>
+    <div class="gate"><div class="gate-icon">锁</div><h2>气象灾害模型 · 未授权</h2><p>该教程仅对已购买「气象灾害模型」的客户开放。当前未检测到该产品的授权，请向田艺科技有限公司购买并开通后查看。</p><button class="go-auth">去购买授权 / 演示开通</button></div>
+    <div class="gated-body">
+      <h2>风险管理 · 气象灾害</h2>
+      <p>顶部子标签为「病虫害」与「气象灾害」（当前），副标题「天气预警 · 未来预警 · 历史灾害记录 · 当前天气来自预报数据」；右上角提供「大屏模式」「历史灾害」按钮，下方有「all」筛选框。当前天气优先取气象站实况，无实况时使用预报数据；四张读数卡为当前温度（示例 4.3°C）、空气湿度（35%）、当前风力（3.7 米/秒）、降水概率（0%）。</p>
+      <p>左侧「未来 7 日气温与降水」以双曲线展示气温（红线，左轴 °C）与降水（蓝线，右轴 mm）变化（示例 12-28 ~ 01-03）；右侧「未来 7 天」逐日列出湿度、降水、风力与温度（示例 12-28 湿度 35% / 降水无 / 风 3.7 米/秒 / 4°C，12-30 湿度 57% / 降水 0.1mm / 风 2.6 米/秒 / 6°C，01-01 降至 -1°C）。点「历史灾害」可查看既往记录；下方灾害预警列表点「处理」进入详情，可「立即处理」（带参数跳新增农事）或「标记已处理」。</p>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 23</span>风险管理 · 气象灾害<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-24.png" alt="气象灾害监测"></div>
+      <h2>实况与预测模式、预警发布</h2>
+      <ul>
+        <li><b>实况模式</b>：以当前 / 已观测日期为主，通过工具栏日期框切换；<b>预测模式</b>展示未来约 14 天预报日卡片，点选某日会把全页、列表与地图同步到该日，便于提前研判。</li>
+        <li><b>预警发布</b>：对中高 / 高风险条目可按当前筛选或全部灾害发布 <b>1–7 天</b> 正式预警，支持单条发布或全选后「一键发布已选」；发布后首页预警横幅与「预警信息」同步展示，已发布预警为发布时的数据快照。</li>
+        <li><b>等级口径</b>：与病虫害一致采用四档（红 ≥85%、橙 60%–85%、黄 30%–60%、蓝 &lt;30%），首页列表徽章的简化分档仅作提示，判断以地图图例与详情为准。</li>
+      </ul>
+      <div class="tip"><b>结合使用：</b>当未来 7 日出现明显降温或降水时，先在驾驶舱核对「今日天气」与「活跃预警」，再结合作物模型的水肥需求调整灌溉与防护措施；已进入预测模式的日期记得切回实况，避免误读历史视图。</div>
+    </div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  <section class="article" id="article-rs-analysis" data-product="rs">
+    <div class="crumb">遥感与地理信息 / <b>遥感分析：指数图层与排名</b></div>
+    <h1>遥感分析：指数图层与排名</h1>
+    <div class="meta"><span class="pill prod">遥感与地理信息 · 需购买</span><span class="pill">预计 5 分钟</span></div>
+    <p class="lead">用多光谱遥感指数叠加地块边界，比较不同地块长势、查看历史趋势与排名，并支持无人机多光谱数据上传。</p>
+    <div class="gate"><div class="gate-icon">锁</div><h2>遥感与地理信息 · 未授权</h2><p>该教程仅对已购买「遥感与地理信息」的客户开放。当前未检测到该产品的授权，请向田艺科技有限公司购买并开通后查看。</p><button class="go-auth">去购买授权 / 演示开通</button></div>
+    <div class="gated-body">
+      <h2>进入与筛选</h2>
+      <p>「生产管理」→「遥感分析」，副标题「NDVI 长势监测 · 历史趋势 · 栅格叠加 · 无人机多光谱上传」。右上角提供「刷新数据」「大屏模式」「上传多光谱」；筛选栏依次为范围（all）、观测日（如 2026-12-27）、指数（默认 NDVI）与时间粒度（如 month）。未选择项目和日期范围时，页面提示「请先选择项目和日期范围查看分析结果」。</p>
+      <h2>读数与图层</h2>
+      <p>四张统计卡给出当前平均 NDVI（示例 0.24）、较上期变化（-0.3%）、监测总面积（3287 亩）和监测总块数（37 块）。「NDVI 指数图层」将地块边界与 NDVI 栅格叠加，图例为高值 / 中值 / 低值，右上角提供「图层」「全屏」。</p>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 24</span>生产管理 · 遥感分析<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-21.png" alt="遥感分析"></div>
+      <h2>切换指数、看趋势与排名</h2>
+      <p>「点击切换指数图层」提供 NDVI（植被）、SAVI（土壤调节）、EVI（增强）、NDRE（红边）、OSAVI、NDWI（水分）、MSI（胁迫）、CIre（叶绿素）、PSRI（衰老）共 9 种指数；下方为「NDVI 趋势」曲线（示例 11-29 ~ 12-27）与「各地块 NDVI 排名」（列出名次、地块名、面积、长势标签与数值，如大花地北地西 10.44 亩 · 一般·弱 · 0.238），用于快速找出长势偏弱地块。</p>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 25</span>遥感分析 · 指数切换、NDVI 趋势与地块排名<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-22.png" alt="NDVI 指数切换与趋势排名"></div>
+      <h2>上传无人机多光谱</h2>
+      <p>点右上角「上传多光谱」可上传无人机 <code>.tif / .tiff</code> 影像（单个文件不超过 200MB），上传前需先关联对应地块，分析完成后可在指数图层与趋势中查看结果。</p>
+      <div class="tip"><b>典型流程：</b>选农场、观测日与指数 → 看统计卡与地图着色 → 用「各地块 NDVI 排名」锁定低值地块 → 到「地块监测」核对墒情与气象 → 必要时安排农事或水肥作业。</div>
+    </div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  <section class="article" id="article-rs-gis" data-product="rs">
+    <div class="crumb">遥感与地理信息 / <b>农场地图与地块空间边界</b></div>
+    <h1>农场地图与地块空间边界</h1>
+    <div class="meta"><span class="pill prod">遥感与地理信息 · 需购买</span><span class="pill">预计 3 分钟</span></div>
+    <p class="lead">空间边界是所有遥感栅格叠加、地块统计与风险地图定位的基础，驾驶舱和遥感分析都依赖这套底图。</p>
+    <div class="gate"><div class="gate-icon">锁</div><h2>遥感与地理信息 · 未授权</h2><p>该教程仅对已购买「遥感与地理信息」的客户开放。当前未检测到该产品的授权，请向田艺科技有限公司购买并开通后查看。</p><button class="go-auth">去购买授权 / 演示开通</button></div>
+    <div class="gated-body">
+      <h2>读懂地图上的地块数量口径</h2>
+      <p>驾驶舱「农场地图」标题示例：<b>共 40 块 · 真实边界 37 · 占位 3</b>。「共 40 块」为登记总数；「真实边界 37」与概览卡「地块总数 37 块」一致，是能在地图上以绿色轮廓显示的真实边界地块；「占位 3」尚未绘制真实边界，不能按图形估算面积。</p>
+      <div class="shot"><div class="shot-bar"><span class="tag">界面 26</span>驾驶舱 · 农场地图与地块边界<span class="zoom-hint">点击图片放大</span></div><img src="tutorial-assets/img-08.png" alt="农场地图"></div>
+      <h2>地图操作与边界维护</h2>
+      <ul>
+        <li><b>底图</b>：默认天地图影像，瓦片加载失败时自动切换 OSM，不影响地块边界与统计。</li>
+        <li><b>地块名称</b>：在图上显示/隐藏各地块名称标签，方便定位具体地块。</li>
+        <li><b>全屏</b>：放大视野，适合核对相邻地块与渠道、道路关系；点「全屏」后单击地块会弹出种植信息侧栏。</li>
+        <li><b>边界维护</b>：新增地块并在地图上绘制真实边界的方法见第 04 篇（单击加点、双击结束、再点「完成」，至少 3 个点）；修改地块固定属性到「农场运营 → 农地管理」点「编辑」。边界更新后回到地图及遥感图层核对叠加效果。</li>
+      </ul>
+      <div class="warn"><b>注意：</b>若某地块在遥感分析中缺图或未进入排名，先检查它是否属于「占位」地块或尚未纳入监测范围。</div>
+    </div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系实施工程师核对边界数据</span></div>
+  </section>
+
+  <section class="article" id="article-faq">
+    <div class="crumb">遇到问题 / <b>常见问题与排障</b></div>
+    <h1>常见问题与排障</h1>
+    <div class="meta"><span class="pill pub">公开 · 免登录</span><span class="pill">持续更新</span></div>
+    <p class="lead">按现象定位原因与处理动作；仍无法解决时请联系客户成功，并提供账号、界面截图与发生时间。</p>
+    <h2>按现象排查</h2>
+    <table>
+      <tr><th>现象</th><th>原因与处理办法</th></tr>
+      <tr><td>打开页面跳到登录页 / 登录提示异常</td><td>未登录或登录过期（登录态 cookie 有效期 7 天），用本人账号登录即可。常见提示：「用户名 / 手机号或密码错误」「该手机号对应多个账号，请使用用户名登录」「用户已被停用，请联系管理员」「您没有权限访问该系统」「登录请求超时，请确认中台 (6500) 可访问」。忘记密码联系管理员重设，或登录后到个人中心修改。</td></tr>
+      <tr><td>某个教程章节或模型功能看不到</td><td>带产品标签的章节仅对已购买对应产品的客户开放；菜单与页面也按账号角色过滤，编辑、发布、系统管理需对应角色。模型中心显示「未授权 · 需向田艺科技有限公司购买」时，需购买并由管理员在「权限管理 → 申请审核」开通。</td></tr>
+      <tr><td>首页显示「中台不可达」、图表为空或概览数字为 0</td><td>先确认右上角状态为「已连接数据 / 中台已连接」；若「正在连接数据」请稍候再读。数据服务未启动或接口异常需检查中台；若服务正常，再确认已录入农场、地块、农事与成本台账。页面在进入、切换日期或筛选时才拉取数据，仅短时缓存，没有定时轮询，需要最新结果请刷新。</td></tr>
+      <tr><td>地图提示「暂无农场数据 / 真实边界 X、占位 Y」</td><td>尚未建农场或地块未画真实边界。到「生产管理 → 地块监测 → 新增地块」画边界：单击加点、双击结束、再点一次「完成」（至少 3 个点）；修改固定属性到「农场运营 → 农地管理」编辑。</td></tr>
+      <tr><td>地块画完没生效</td><td>双击只结束绘制，必须再点「完成」把多边形写入表单，且至少 3 个点；保存后回到地块列表核对。</td></tr>
+      <tr><td>「水肥需求」提示「暂无水肥需求数据」</td><td>中台当日 <code>output</code> 无数据，或该地块未关联 agro 链路；页面会自动降级为按日期的水肥记录趋势，不影响其他功能。「施肥换算」按钮灰掉通常是缺少 <code>agroId</code>，需先确保地块在中台 agro 链路中。</td></tr>
+      <tr><td>水肥机控制页提示「需授权后使用」或下发被禁用</td><td>实时控制与指令下发由田艺科技有限公司授权：须在「水肥机控制」页提交申请并经管理员在「权限管理 → 申请审核」通过。下发被禁用还可能是设备未绑定农场，或模型自动灌溉运行中拒绝人工开阀 / 启动 / 调开度，请到「设备管理 / 管控配置」核对。</td></tr>
+      <tr><td>设备遥测 / 墒情 / 北斗轨迹不更新</td><td>确认设备已绑定、状态在线，且后台轮询任务 <code>run_farm_ops_poll</code>（含 machinery/beidou）正常运行；土壤墒情需设备上报 <code>POST /api/equipment/cdc/telemetry</code>（含 soilLayers）后展示。</td></tr>
+      <tr><td>语音球无法开麦或填表没反应</td><td>需通过 <code>http://localhost</code> 或 HTTPS 访问并允许浏览器麦克风权限，同一时间只保留一个标签页开语音；唤醒词为「田艺」。填表时每句话必须带已注册字段标题（如「标题填……」「负责人填……」），单独说值不会写入；保存 / 控阀需回答「确认」。配方执行与灌溉计划不支持语音下发。</td></tr>
+      <tr><td>点「导出报表」「顶栏搜索」「双重认证」没反应</td><td>这些入口目前为界面占位，尚未接入实际功能；请以页面展示的数据为准，或联系管理员确认是否已开通对应能力。</td></tr>
+      <tr><td>遥感分析没有结果</td><td>需先选择项目（范围、日期、指数）与日期范围；未选择时提示「请先选择项目和日期范围查看分析结果」。更新影像可点「刷新数据」或「上传多光谱」（<code>.tif/.tiff</code>，≤200MB，需先关联地块）。</td></tr>
+    </table>
+    <div class="foot-note">说明：教程中的界面截图取自当前演示环境（含示例农场与示例数据），不同客户的实际数据、已购产品与可见菜单可能不同；部分截图右下角含操作系统截图提示浮窗，不影响功能位置识别。</div>
+    <div class="feedback"><b>这篇教程有帮助吗？</b><button class="fb-btn" data-fb="yes">有帮助</button><button class="fb-btn" data-fb="no">没解决我的问题</button><span class="fb-done">感谢反馈，我们会持续完善教程</span><span class="sp">仍有疑问？联系客户成功或提交工单</span></div>
+  </section>
+
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lbImg" src="" alt="放大查看"></div>
+
+<script>
+var productNames={crop:'作物模型',pest:'病虫害模型',weather:'气象灾害模型',rs:'遥感与地理信息'};
+var owned={};
+var navItems=Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+var articles=Array.prototype.slice.call(document.querySelectorAll('.article'));
+var boxes=Array.prototype.slice.call(document.querySelectorAll('input[data-p]'));
+
+function renderAuth(){
+  var keys=Object.keys(owned).filter(function(k){return owned[k]});
+  var btn=document.getElementById('authBtn');
+  var txt=document.getElementById('authText');
+  if(keys.length===0){txt.textContent='未登录 · 仅公开内容';btn.classList.remove('has')}
+  else{txt.textContent='已购 '+keys.length+' / 4 项产品';btn.classList.add('has')}
+  navItems.forEach(function(item){
+    var p=item.getAttribute('data-product');
+    var lock=item.querySelector('.lock');
+    if(p){var ok=!!owned[p];item.classList.toggle('locked',!ok);if(lock)lock.style.display=ok?'none':'inline'}
+  });
+  articles.forEach(function(a){
+    var p=a.getAttribute('data-product');
+    if(!p)return;
+    var ok=!!owned[p];
+    var gate=a.querySelector('.gate');
+    var body=a.querySelector('.gated-body');
+    if(gate)gate.classList.toggle('show',!ok);
+    if(body)body.style.display=ok?'block':'none';
+  });
+}
+function showArticle(id){
+  navItems.forEach(function(n){n.classList.toggle('active',n.getAttribute('data-article')===id)});
+  articles.forEach(function(a){a.classList.toggle('show',a.id==='article-'+id)});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navItems.forEach(function(item){item.addEventListener('click',function(){showArticle(item.getAttribute('data-article'))})});
+document.getElementById('authBtn').addEventListener('click',function(e){e.stopPropagation();document.getElementById('authPop').classList.toggle('open')});
+document.getElementById('authPop').addEventListener('click',function(e){e.stopPropagation()});
+document.addEventListener('click',function(){document.getElementById('authPop').classList.remove('open')});
+boxes.forEach(function(b){b.addEventListener('change',function(){owned[b.getAttribute('data-p')]=b.checked;renderAuth()})});
+document.getElementById('buyAll').addEventListener('click',function(){Object.keys(productNames).forEach(function(k){owned[k]=true});boxes.forEach(function(b){b.checked=true});renderAuth()});
+document.getElementById('clearAll').addEventListener('click',function(){owned={};boxes.forEach(function(b){b.checked=false});renderAuth()});
+document.querySelectorAll('.go-auth').forEach(function(b){b.addEventListener('click',function(){document.getElementById('authPop').classList.add('open')})});
+document.getElementById('searchInput').addEventListener('input',function(e){
+  var q=e.target.value.trim().toLowerCase();var count=0;
+  navItems.forEach(function(item){
+    var id=item.getAttribute('data-article');
+    var a=document.getElementById('article-'+id);
+    var text=(item.textContent+' '+(a?a.textContent:'')).toLowerCase();
+    var hit=!q||text.indexOf(q)>-1;
+    item.style.display=hit?'flex':'none';if(hit)count++;
+  });
+  document.querySelectorAll('.side-group').forEach(function(g){
+    var vis=Array.prototype.slice.call(g.querySelectorAll('.nav-item')).filter(function(n){return n.style.display!=='none'}).length;
+    g.style.display=vis?'block':'none';
+  });
+  document.getElementById('navEmpty').style.display=count?'none':'block';
+});
+document.querySelectorAll('.fb-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){var box=btn.closest('.feedback');box.querySelector('.fb-done').style.display='inline';box.querySelectorAll('.fb-btn').forEach(function(b){b.disabled=true})});
+});
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+document.querySelectorAll('.shot img').forEach(function(img){
+  img.addEventListener('click',function(){lbImg.src=img.src;lb.classList.add('open')});
+});
+lb.addEventListener('click',function(){lb.classList.remove('open')});
+renderAuth();
+</script>
+</body>
+</html>
